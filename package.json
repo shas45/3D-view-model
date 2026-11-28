@@ -1,0 +1,22 @@
+{
+  "name": "3d-view",
+  "version": "1.0.0",
+  "description": "An interactive 3D web application built with **Three.js** to visualize computer hardware, microprocessor organization, operating system layers, and virtual memory paging/swapping in real time.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "express": "^5.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

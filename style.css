@@ -1,0 +1,478 @@
+/* ==============================
+1. Global Setup
+================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #050914;
+    --bg-panel: #0c1729;
+    --bg-elevated: #11223b;
+    --border: #1e3554;
+    --primary: #38bdf8;
+    --primary-hover: #0284c7;
+    --text-main: #e5f0ff;
+    --text-muted: #94a3b8;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==============================
+2. Header
+================================ */
+
+header {
+    height: 75px;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(12, 23, 41, 0.95);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.header-info {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+/* ==============================
+3. Main Layout & Toolbar
+================================ */
+
+main {
+    height: calc(100vh - 75px);
+    padding: 18px 25px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 14px;
+}
+
+.toolbar-eyebrow {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.toolbar-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.toolbar h2 {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.model-picker {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.model-picker label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+}
+
+#model-select {
+    padding: 7px 12px;
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#model-select:hover,
+#model-select:focus {
+    border-color: var(--primary);
+    background: var(--bg-elevated);
+}
+
+.instructions {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.tag-btn {
+    padding: 7px 12px;
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tag-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+}
+
+.tag-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.explode-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.explode-control label {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+#explode-slider {
+    width: 105px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.explode-value {
+    min-width: 38px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* ==============================
+4. 3D Scene
+================================ */
+
+#scene {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 320px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #14243d 0%,
+            #091426 55%,
+            #050914 100%
+        );
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        inset 0 0 30px rgba(56, 189, 248, 0.04);
+}
+
+#scene canvas,
+#scene iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==============================
+5. Camera Panel
+================================ */
+
+#camera-panel {
+    position: fixed;
+    right: 35px;
+    bottom: 30px;
+
+    width: 190px;
+    padding: 10px;
+
+    background: rgba(12, 23, 41, 0.95);
+    border: 1px solid #285078;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+
+    z-index: 10;
+}
+
+#webcam {
+    display: block;
+    width: 100%;
+    height: 110px;
+
+    object-fit: cover;
+    transform: scaleX(-1);
+
+    background: #020617;
+    border-radius: 8px;
+}
+
+#status {
+    margin-top: 9px;
+    font-size: 12px;
+    text-align: center;
+    color: #fbbf24;
+}
+
+/* ==============================
+6. Camera Button
+================================ */
+
+#start-camera {
+    position: fixed;
+    right: 245px;
+    bottom: 43px;
+
+    padding: 12px 20px;
+
+    background: #075985;
+    color: white;
+
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    z-index: 10;
+}
+
+#start-camera:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px);
+}
+
+#start-camera:active {
+    transform: scale(0.97);
+}
+
+#start-camera:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#start-camera.active {
+    background: #991b1b;
+    border-color: #ef4444;
+}
+
+#start-camera.active:hover {
+    background: #b91c1c;
+}
+
+/* ==============================
+7. Mobile Responsive
+================================ */
+
+@media (max-width: 600px) {
+    header {
+        height: 60px;
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .header-info {
+        display: none;
+    }
+
+    main {
+        height: calc(100vh - 60px);
+        padding: 12px;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .toolbar-eyebrow {
+        font-size: 10px;
+    }
+
+    .toolbar h2 {
+        font-size: 16px;
+    }
+
+    #model-select,
+    .tag-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    #explode-slider {
+        width: 80px;
+    }
+
+    .instructions {
+        font-size: 11px;
+    }
+
+    #scene {
+        min-height: 280px;
+    }
+
+    #camera-panel {
+        right: 12px;
+        bottom: 12px;
+        width: 125px;
+        padding: 7px;
+    }
+
+    #webcam {
+        height: 75px;
+    }
+
+    #status {
+        font-size: 10px;
+    }
+
+    #start-camera {
+        right: 150px;
+        bottom: 35px;
+        padding: 10px;
+        font-size: 11px;
+    }
+}
+
+
+
+/* ==========================================
+   MODEL-SPECIFIC ACTION BUTTONS
+   ========================================== */
+
+.model-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: 4px;
+}
+
+.model-actions:empty {
+    display: none;
+}
+
+.model-actions .tag-btn {
+    padding: 6px 11px;
+    font-size: 12px;
+    line-height: 1.2;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.model-actions .tag-btn:hover {
+    transform: translateY(-1px);
+}
+
+.model-actions .tag-btn:active {
+    transform: translateY(0);
+}
+
+
+
+
+
+
+/* ==========================================
+   CAMERA VIEW PRESETS
+   ========================================== */
+
+.camera-presets {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.preset-label {
+    font-size: 12px;
+    color: var(--text-muted, #94a3b8);
+    font-weight: 600;
+}
+
+.preset-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text-main, #f8fafc);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.preset-btn:hover {
+    border-color: #38bdf8;
+    background: rgba(30, 41, 59, 0.95);
+    transform: translateY(-1px);
+}
+
+.preset-btn.active {
+    background: rgba(2, 132, 199, 0.35);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+}

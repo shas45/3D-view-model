@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Lab · Interactive Study Model Viewer</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">◈ 3D LAB</div>
+        <div class="header-info">INTERACTIVE HARDWARE &amp; ARCHITECTURE VIEWER</div>
+    </header>
+
+    <main class="workspace">
+        <section class="toolbar" aria-label="Model Controls">
+            <div class="toolbar-eyebrow">3D MODEL EXPLORER</div>
+
+            <div class="toolbar-top">
+                <h2 id="model-title">3D Model Explorer</h2>
+
+                <div class="model-picker">
+                    <label for="model-select">Study Model</label>
+                    <select id="model-select" aria-label="Select 3D Study Model">
+                        <option value="motherboard">Motherboard Architecture</option>
+                        <option value="cpu">CPU Architecture</option>
+                        <option value="microprocessor">8086 Microprocessor Architecture</option>
+                        <option value="os">Operating System Architecture</option>
+                        <option value="vmPaging">Virtual Memory &amp; Paging</option>
+                        <option value="pagingSwap">Animated Paging &amp; Page Swap</option>
+                    </select>
+
+                    <button id="toggle-tags" type="button" class="tag-btn active" aria-pressed="true">
+                        Tags: ON
+                    </button>
+
+                    <div class="explode-control">
+                        <label for="explode-slider">Explode</label>
+                        <input
+                            id="explode-slider"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="100"
+                            step="1"
+                            aria-label="Explode view percentage"
+                        >
+                        <span id="explode-value" class="explode-value">100%</span>
+                    </div>
+
+                    <div id="model-actions" class="model-actions" aria-label="Model Actions"></div>
+                </div>
+            </div>
+
+            <div id="camera-presets" class="camera-presets" aria-label="Camera View Presets">
+                <span class="preset-label">View:</span>
+                <button type="button" class="preset-btn active" data-preset="overview">Overview</button>
+                <button type="button" class="preset-btn" data-preset="side">Side Stack</button>
+                <button type="button" class="preset-btn" data-preset="top">Top-Down</button>
+            </div>
+
+            <p class="instructions">
+                Drag to rotate · Scroll to zoom · Pinch to explode · Click a layer for notes · 1 hand rotates · 2 hands zoom &amp; rotate
+            </p>
+        </section>
+
+        <section id="scene" class="scene-viewport" aria-label="3D Model Viewport">
+            <aside id="layer-note-card" class="layer-note-card" aria-live="polite" hidden>
+                <div class="layer-note-header">
+                    <span id="layer-note-title" class="layer-note-title">Layer Name</span>
+                    <button id="close-layer-note" type="button" class="layer-note-close" aria-label="Close study note">×</button>
+                </div>
+                <p id="layer-note-body" class="layer-note-body"></p>
+            </aside>
+        </section>
+    </main>
+
+    <aside id="camera-panel" class="camera-panel" aria-label="Webcam Hand Tracking">
+        <video id="webcam" autoplay playsinline muted></video>
+        <p id="status" role="status" aria-live="polite">● Camera not started</p>
+    </aside>
+
+    <button id="start-camera" class="camera-btn" type="button">
+        Start Hand Tracking
+    </button>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
+      }
+    }
+    </script>
+    <script type="module" src="/script.js"></script>
+</body>
+</html>
